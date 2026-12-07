@@ -156,7 +156,9 @@ export function signalTable(rows) {
   ${rows.map((r) => `<tr><td>${esc(r.signal)}</td><td>${md(r.finding)}</td><td class="st"><span class="pill p-${r.status}">${lab[r.status] || esc(r.status)}</span></td></tr>`).join('')}</tbody></table>`;
 }
 
-/** Generic table. cols: [{h, k, w?, pill?: (v)=>class}] */
+/** Generic table. cols: [{h, k, w?, pill?: (v)=>class, solid?: bool, html?: bool}]
+ *  solid: the result fills the whole cell in colour, so a page's pattern reads before its words.
+ *  html: the value is markup built by the renderer from escaped parts (check name plus grey code). */
 export function table(cols, rows, { groupKey = null } = {}) {
   let last = null;
   const body = rows.map((r) => {
@@ -164,7 +166,9 @@ export function table(cols, rows, { groupKey = null } = {}) {
     if (groupKey && r[groupKey] !== last) { last = r[groupKey]; g = `<tr class="group"><td colspan="${cols.length}">${esc(last)}</td></tr>`; }
     return g + `<tr>${cols.map((c) => {
       const v = r[c.k];
+      if (c.pill && c.solid) return `<td class="res s-${c.pill(v)}">${esc(v)}</td>`;
       if (c.pill) return `<td class="st" style="text-align:left"><span class="pill p-${c.pill(v)}">${esc(v)}</span></td>`;
+      if (c.html) return `<td>${v}</td>`;
       return `<td${c.mono ? ' class="mono"' : ''}>${md(v)}</td>`;
     }).join('')}</tr>`;
   }).join('');

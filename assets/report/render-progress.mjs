@@ -153,7 +153,7 @@ if (VB && VN && VN.tier === 'measured') {
   const k = rows[0]?.drift.k || 0;
   const fmt = (x) => `${x > 0 ? '+' : ''}${Math.round(x)} point${Math.abs(Math.round(x)) === 1 ? '' : 's'}`;
   visBlock = `<h3>Mention rate by engine, then and now</h3><div class="sub">${formal ? 'Formal test against the original audit: each engine tested separately (cluster-robust errors, Holm-corrected)' : 'Monthly check: changes shown for information only. Formal verdicts come at the quarterly re-audit, against the original audit'}${k ? `; net of the median change for ${k} competitor${k === 1 ? '' : 's'} on the same engine${k < 3 ? ' (indicative: fewer than 3 competitors)' : ''}` : ''}.</div>
-  ${table([{ h: 'Engine', k: 'engine', w: '17%' }, { h: 'Before', k: 'bv' }, { h: 'Now', k: 'nv' }, { h: 'Competitor drift', k: 'dr' }, { h: 'Net change', k: 'd' }, { h: 'Detectable', k: 'mdc' }, { h: 'Verdict', k: 'v', w: '15%', pill: (x) => (x === 'Real change' ? 'good' : 'grey') }],
+  ${table([{ h: 'Engine', k: 'engine', w: '17%' }, { h: 'Before', k: 'bv' }, { h: 'Now', k: 'nv' }, { h: 'Competitor drift', k: 'dr' }, { h: 'Net change', k: 'd' }, { h: 'Detectable', k: 'mdc' }, { h: 'Verdict', k: 'v', w: '15%', solid: true, pill: (x) => (x === 'Real change' ? 'good' : 'grey') }],
     rows.map((r) => ({ engine: r.engine, bv: `${r.b.rate}% (${r.b.lo}–${r.b.hi})`, nv: `${r.e.rate}% (${r.e.lo}–${r.e.hi})`, dr: r.drift.k ? fmt(r.drift.d) : 'n/a', d: fmt(r.diff), mdc: r.b.mdc != null ? `${r.b.mdc} points` : 'n/a', v: !formal ? 'Descriptive' : r.real ? 'Real change' : 'Within noise' })))}
   ${missing.length ? `<p class="src">${missing.join('; ')}; not compared.</p>` : ''}`;
 } else if (VB && VN && VN.tier === 'proxy') {
@@ -194,12 +194,13 @@ parts.push(section(`${head(num(), 'Still open', S.openHeadline || 'What *hasn’
 
 // ---------- plan tracker ----------
 if (D.planTracker?.length) {
+  const ORDER = ['late', 'doing', 'todo', 'done']; // problems first
   const st = { done: ['Done', 'good'], doing: ['In progress', 'needs'], todo: ['Not started', 'grey'], late: ['Overdue', 'missing'] };
   const c = D.planTracker.reduce((a, r) => ((a[r.status] = (a[r.status] || 0) + 1), a), {});
   parts.push(section(`${head(num(), 'Plan tracker', S.planHeadline || `${c.done || 0} of ${D.planTracker.length} plan items *done*.`, S.planLede || 'Every action from the last 30/60/90 plan, and where it stands.')}
-  <div style="margin-top:14px">${waffle(Object.entries(st).filter(([k]) => c[k]).map(([k, [l]]) => ({ n: c[k], label: l, colour: { done: C.teal, doing: C.orange, todo: C.grey, late: C.red }[k] })))}</div>
-  ${table([{ h: 'Action', k: 'action', w: '38%' }, { h: 'Lane', k: 'lane', w: '12%' }, { h: 'Window', k: 'window', w: '12%' }, { h: 'Status', k: 's', w: '13%', pill: (v) => Object.values(st).find(([l]) => l === v)[1] }, { h: 'Note', k: 'note' }],
-    D.planTracker.map((r) => ({ ...r, s: st[r.status][0] })))}`));
+  <div style="margin-top:14px">${waffle(Object.entries(st).filter(([k]) => c[k]).map(([k, [l]]) => ({ n: c[k], label: l, colour: { done: C.green, doing: C.orange, todo: C.grey, late: C.red }[k] })))}</div>
+  ${table([{ h: 'Action', k: 'action', w: '38%' }, { h: 'Lane', k: 'lane', w: '12%' }, { h: 'Window', k: 'window', w: '12%' }, { h: 'Status', k: 's', w: '13%', solid: true, pill: (v) => Object.values(st).find(([l]) => l === v)[1] }, { h: 'Note', k: 'note' }],
+    [...D.planTracker].sort((x, y) => ORDER.indexOf(x.status) - ORDER.indexOf(y.status)).map((r) => ({ ...r, s: st[r.status][0] })))}`));
 }
 
 // ---------- next steps ----------

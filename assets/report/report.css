@@ -7,6 +7,7 @@
   --red:#c64445; --slate:#3e518f; --orange:#d57b3c; --purple:#715698; --green:#6aa224; --lime:#8EC850;
   --grey:#808c9e; --grey-pale:#e3e8eb; --paper:#F5F7F8; --line:#DCE3E6; --white:#fff;
   --band-crit:#f6e1e1; --band-need:#fbeadf; --band-track:#dcf0f3; --band-strong:#e6f2d8;
+  --solid-good:#5a8f1e;
   --ink-crit:#9b2f30; --ink-need:#9a5121; --ink-track:#0b6170; --ink-strong:#3f6a10; --ink-purple:#4f3a70;
   --font:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
@@ -58,6 +59,12 @@ table.data td.st{width:1%;white-space:nowrap;text-align:right;padding-right:0}
 table.data tr.group td{background:var(--navy);color:#fff;font-weight:800;font-size:11px;padding:7px 10px;border:none}
 table.data td.mono{font-family:var(--mono);font-size:9.5px;font-weight:500;color:var(--body)}
 thead{display:table-header-group}
+/* check results: a solid block per row, white bold label, so the column reads as a pattern */
+table.data td.res{width:1%;white-space:nowrap;padding:8px 10px;color:#fff;font:700 9px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center;border-bottom:2px solid #fff;vertical-align:middle}
+.s-good{background:var(--solid-good)}.s-needs{background:var(--orange)}.s-missing{background:var(--red)}
+.s-verify{background:var(--purple)}.s-grey{background:var(--grey)}
+table.data .cid{display:block;font:500 8.5px/1.3 var(--mono);color:var(--grey);margin-top:2px;letter-spacing:.03em}
+table.data .grade{display:inline-block;margin-left:6px;font:600 8px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);border:1px solid var(--line);border-radius:3px;padding:2px 4px;white-space:nowrap}
 
 /* ---------- callouts & cards ---------- */
 .callout{border-left:4px solid var(--lime);background:#f2f8ea;padding:13px 17px;border-radius:0 10px 10px 0;font-size:11.5px;line-height:1.5;color:var(--ink);margin-top:14px;break-inside:avoid}

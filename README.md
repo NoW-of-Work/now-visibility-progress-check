@@ -93,6 +93,8 @@ both.
 
 ## Version history
 
+**1.3.0**: Status cells in the plan tracker and the engine verdict table fill the whole cell in colour, and the plan tracker lists overdue and in-progress items first. Done is green throughout. Shared `components.mjs` and `report.css` match audit 7.3.0. Method unchanged.
+
 **1.2.2**: Check results print as Good / Needs attention / Missing / Verify (shared `scoring.mjs`, same as audit 7.2.1). Data values and method unchanged.
 
 **1.2.1**: Report layout fix. Long labels wrap instead of shrinking the whole PDF (shared `report.css`, same as audit 7.0.1). Method unchanged.
